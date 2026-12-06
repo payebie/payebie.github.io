@@ -1,18 +1,115 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Classification de tumeurs en R, Armand Ayebie</title><meta name="description" content="Régression logistique en R pour distinguer tumeurs bénignes et malignes sur un jeu de données public : AUC 0,96, aucune tumeur maligne manquée sur le jeu de test."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap">
-<link rel="stylesheet" href="../style.css"><script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script></head>
-<body><header class="nav"><a class="brand" href="../index.html">Armand A.</a>
-<nav class="links" aria-label="Sections"><a href="../index.html#a-propos">À propos</a><a href="../index.html#impact">Impact</a><a href="../index.html#parcours">Parcours</a><a href="../index.html#projets">Projets</a><a href="../index.html#competences">Compétences</a></nav>
-<div class="nright"><a class="ico" href="https://www.linkedin.com/in/armand-ayebie/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor"  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.063 2.063 0 1 1 0-4.126 2.063 2.063 0 0 1 0 4.126zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a class="ico" href="https://github.com/payebie" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor"  d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
-<button id="theme" class="ico" aria-label="Changer de thème"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
-<a class="pill dark" href="../index.html#contact">Contact</a></div></header><main class="detail"><header class="phead dark-sec c-ml"><div class="wrap"><a class="back" href="../index.html#projets">Tous les projets</a>
-<p class="lab h-in" style="--d:0">// Projet</p><h1 class="h-in" style="--d:1">Classification de tumeurs en R</h1><p class="sub h-in" style="--d:2">Projet individuel, R et R Markdown</p><div class="cats h-in" style="--d:2"><span class="cat c-ml">Machine Learning</span></div>
-<div class="kgrid h-in" style="--d:3"><div class="itile s"><b class="num">0,96</b><p>AUC</p></div><div class="itile s"><b class="num">42 / 42</b><p>tumeurs malignes détectées</p></div><div class="itile s"><b class="num">93,8 %</b><p>exactitude</p></div></div></div></header>
-<div class="wrap narrow c-ml"><div class="tags ptags"><span class="tag">R</span><span class="tag">tidyverse</span><span class="tag">caret</span><span class="tag">ggplot2</span><span class="tag">corrplot</span><span class="tag">pROC</span><span class="tag">R Markdown</span></div>
-<nav class="toc" aria-label="Sections de la page"><a href="#contexte">Contexte</a><a href="#demarche">Démarche</a><a href="#images">En images</a><a href="#resultats">Résultats</a><a href="#retenu">Ce que j'en retiens</a><a href="#ressources">Rapport et code</a></nav>
-<section id="contexte"><h2 class="rv">Contexte</h2><p>Classer une tumeur comme bénigne ou maligne à partir de 30 mesures issues d&#x27;images (rayon, texture, périmètre, concavité...), sur le jeu de données public Breast Cancer Wisconsin : 569 observations, 357 bénignes et 212 malignes.</p><p>Dans ce contexte, manquer une tumeur maligne est l&#x27;erreur la plus grave.</p></section><section id="demarche"><h2 class="rv">Démarche</h2><ul class=""><li>Nettoyage : suppression des valeurs manquantes et de l&#x27;identifiant, encodage de la cible.</li><li>Exploration : statistiques descriptives, matrice de corrélation, distribution des diagnostics, relation taille / texture.</li><li>Séparation stratifiée 80 / 20 avec caret (456 observations d&#x27;entraînement, 113 de test).</li><li>Régression logistique (glm) sur l&#x27;ensemble des variables.</li><li>Évaluation : matrice de confusion, exactitude, sensibilité, spécificité, courbe ROC et AUC avec pROC.</li><li>Rapport reproductible en R Markdown, exporté en HTML et PDF.</li></ul></section><section id="images"><h2 class="rv">En images</h2><div class="gallery"><figure class="shot rv wide"><a class="zoom" href="../img/r-roc.webp" data-cap="Courbe ROC sur le jeu de test (AUC 0,96)"><img src="../img/r-roc.webp" alt="Courbe ROC sur le jeu de test (AUC 0,96)" loading="lazy"></a><figcaption>Courbe ROC sur le jeu de test (AUC 0,96)</figcaption></figure><figure class="shot rv"><a class="zoom" href="../img/r-dispersion.webp" data-cap="Taille et texture des tumeurs selon le diagnostic"><img src="../img/r-dispersion.webp" alt="Taille et texture des tumeurs selon le diagnostic" loading="lazy"></a><figcaption>Taille et texture des tumeurs selon le diagnostic</figcaption></figure><figure class="shot rv"><a class="zoom" href="../img/r-correlations.webp" data-cap="Matrice de corrélation des 30 variables : rayon, périmètre et surface sont presque redondants"><img src="../img/r-correlations.webp" alt="Matrice de corrélation des 30 variables : rayon, périmètre et surface sont presque redondants" loading="lazy"></a><figcaption>Matrice de corrélation des 30 variables : rayon, périmètre et surface sont presque redondants</figcaption></figure></div><p class="muted">Cliquez sur une image pour l'agrandir.</p></section><section id="resultats"><h2 class="rv">Résultats</h2><div class="tw rv"><table class="data"><caption>Matrice de confusion sur le jeu de test</caption><thead><tr><th></th><th>Réel bénin</th><th>Réel malin</th></tr></thead><tbody><tr><td>Prédit bénin</td><td>64</td><td>0</td></tr><tr><td>Prédit malin</td><td>7</td><td>42</td></tr></tbody></table></div><ul class="res"><li>AUC de 0,96 et exactitude de 93,8 %.</li><li>Les 42 tumeurs malignes du jeu de test sont détectées ; 7 tumeurs bénignes sont signalées à tort comme malignes.</li><li>Dans un contexte médical, ce compromis va dans le bon sens : une fausse alerte coûte un examen complémentaire, une tumeur manquée coûte beaucoup plus.</li></ul></section><section id="retenu"><h2 class="rv">Ce que j'en retiens</h2><ul class=""><li>Le modèle n&#x27;a pas convergé et ses coefficients sont instables : les 30 variables sont très corrélées entre elles (rayon, périmètre et surface mesurent presque la même chose) et séparent presque parfaitement les classes.</li><li>Pistes d&#x27;amélioration : sélection de variables ou régression pénalisée (Ridge, Lasso), validation croisée, et comparaison avec d&#x27;autres modèles comme Random Forest.</li></ul></section><section id="ressources"><h2 class="rv">Rapport et code</h2><div class="cta"><a class="pill dark" href="https://github.com/payebie/classification-tumeurs-r" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor"  d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>Code sur GitHub</span></a><a class="pill line" href="../rapports/classification-tumeurs-r.html" target="_blank" rel="noopener"><span>Rapport R Markdown (HTML)</span></a><a class="pill line" href="../code/classification-tumeurs.Rmd" target="_blank" rel="noopener"><span>Télécharger le code R Markdown</span></a></div><p class="muted">Tous mes dépôts : <a href="https://github.com/payebie" target="_blank" rel="noopener">github.com/payebie</a></p></section>
-
-<nav class="pn" aria-label="Autres projets"><a href="orbitel-churnstop.html"><span>Projet précédent</span>Orbitel / ChurnStop</a><a href="relancebot.html"><span>Projet suivant</span>RelanceBot</a></nav></div></main>
-<footer class="foot"><div class="wrap fin"><div><b>Armand Ayebie</b><span>Analytics Engineer</span></div><nav aria-label="Liens"><a href="https://www.linkedin.com/in/armand-ayebie/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/payebie" target="_blank" rel="noopener">GitHub</a><a href="mailto:payebie1@gmail.com">E-mail</a><a href="tel:+33759535027">+33 7 59 53 50 27</a></nav><a class="top" href="#">Haut de page <span class="upc"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5 M6 11l6-6 6 6"/></svg></span></a></div></footer>
-<dialog id="lb" aria-label="Image agrandie"><button class="lbx" aria-label="Fermer">×</button><img alt=""><p></p><div class="lbn"><button class="lbp" aria-label="Image précédente">‹</button><button class="lbnx" aria-label="Image suivante">›</button></div></dialog>
-<script src="../app.js"></script></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Classification de tumeurs en R, étude de cas | Armand Ayebie</title>
+<meta name="description" content="Classification de tumeurs bénignes et malignes en R (régression logistique, caret, pROC) : AUC 0,96, aucune tumeur maligne manquée sur le jeu de test.">
+<meta name="author" content="Armand Ayebie">
+<link rel="canonical" href="https://payebie.github.io/projets/classification-tumeurs-r.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Armand Ayebie, Data &amp; AI Engineer">
+<meta property="og:title" content="Classification de tumeurs en R, étude de cas | Armand Ayebie">
+<meta property="og:description" content="Classification de tumeurs bénignes et malignes en R (régression logistique, caret, pROC) : AUC 0,96, aucune tumeur maligne manquée sur le jeu de test.">
+<meta property="og:url" content="https://payebie.github.io/projets/classification-tumeurs-r.html">
+<meta property="og:image" content="https://payebie.github.io/img/og-armand-ayebie.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Armand Ayebie, Data &amp; AI Engineer : de la source à la décision">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F4F5F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1116" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","name":"Classification de tumeurs en R","description":"Classification de tumeurs bénignes et malignes en R (régression logistique, caret, pROC) : AUC 0,96, aucune tumeur maligne manquée sur le jeu de test.","url":"https://payebie.github.io/projets/classification-tumeurs-r.html","inLanguage":"fr-FR","author":{"@type":"Person","name":"Armand Ayebie","url":"https://payebie.github.io/"},"keywords":"R, tidyverse, caret, ggplot2, corrplot, pROC, R Markdown"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://payebie.github.io/"},{"@type":"ListItem","position":2,"name":"Projets","item":"https://payebie.github.io/index.html#projets"},{"@type":"ListItem","position":3,"name":"Classification de tumeurs en R","item":"https://payebie.github.io/projets/classification-tumeurs-r.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-head">
+<div class="wrap head-in">
+<a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#13171D"/><path d="M6 17 L13 9 L20 17" fill="none" stroke="#5B6470" stroke-width="1.6"/><circle cx="6" cy="17" r="2.6" fill="#D08B55"/><circle cx="13" cy="9" r="2.6" fill="#A9B5C3"/><circle cx="20" cy="17" r="2.6" fill="#E4B847"/></svg><span>Armand Ayebie</span></a>
+<nav class="menu" id="menu" aria-label="Navigation principale"><a href="../index.html#projets">Projets</a><a href="../index.html#ia">IA</a><a href="../index.html#parcours">Expérience</a><a href="../index.html#competences">Compétences</a><a href="../index.html#formation">Formation</a><a href="../index.html#contact">Contact</a></nav>
+<div class="head-actions">
+<a class="btn btn-sm btn-cv" href="../cv/CV-Armand-Ayebie.pdf" data-cv download><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg><span>CV</span></a>
+<button class="icon-btn" id="theme" type="button" aria-label="Thème sombre" aria-pressed="false"><svg class="theme-ico-light" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="theme-ico-dark" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+<button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div>
+</header>
+<main id="contenu">
+<header class="case-head cat-ml">
+<div class="wrap">
+<nav aria-label="Fil d’Ariane"><ol class="crumbs"><li><a href="../index.html">Accueil</a></li><li><a href="../index.html#projets">Projets</a></li><li aria-current="page">Classification de tumeurs en R</li></ol></nav>
+<h1>Classification de tumeurs en R</h1>
+<p class="summary">Régression logistique en R pour distinguer tumeurs bénignes et malignes sur un jeu public : aucune tumeur maligne manquée sur le jeu de test.</p>
+<dl class="case-meta"><div><dt>Contexte</dt><dd>Projet académique</dd></div><div><dt>Rôle</dt><dd>Réalisé seul</dd></div><div><dt>Données</dt><dd>Breast Cancer Wisconsin, 569 observations</dd></div><div><dt>Code</dt><dd>Public sur GitHub</dd></div></dl>
+<ul class="cats" aria-label="Catégories"><li class="cat-ml">Machine Learning</li></ul>
+<div class="kpis"><figure class="kpi"><b>0,96</b><span>AUC sur le jeu de test (0,958)</span><figcaption class="src">Source : Rapport R Markdown, <a href="../rapports/classification-tumeurs-r.html">voir le rapport</a></figcaption></figure><figure class="kpi"><b>42 / 42</b><span>tumeurs malignes détectées</span><figcaption class="src">Source : Matrice de confusion du rapport, <a href="../rapports/classification-tumeurs-r.html">voir le rapport</a></figcaption></figure><figure class="kpi"><b>93,8 %</b><span>d’exactitude sur 113 observations de test</span><figcaption class="src">Source : Rapport R Markdown, <a href="../rapports/classification-tumeurs-r.html">voir le rapport</a></figcaption></figure></div>
+</div>
+</header>
+<nav class="toc" aria-label="Sommaire de l’étude de cas"><div class="wrap"><ol><li><a href="#contexte">Contexte</a></li><li><a href="#objectif">Objectif</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#demarche">Méthode</a></li><li><a href="#technologies">Technologies</a></li><li><a href="#resultats">Résultats</a></li><li><a href="#images">En images</a></li><li><a href="#retenu">Limites</a></li><li><a href="#ressources">Démonstration</a></li></ol></div></nav>
+<div class="wrap">
+<article class="case cat-ml">
+<section id="contexte" aria-labelledby="h-contexte"><h2 id="h-contexte">Contexte</h2><p>Classer une tumeur comme bénigne ou maligne à partir de 30 mesures issues d’images (rayon, texture, périmètre, concavité…), sur le jeu de données public Breast Cancer Wisconsin : 569 observations, 357 bénignes et 212 malignes.</p>
+<p>Dans ce contexte, manquer une tumeur maligne est l’erreur la plus grave.</p></section>
+<section id="objectif" aria-labelledby="h-objectif"><h2 id="h-objectif">Objectif</h2><p>Construire un modèle interprétable et un <strong>rapport reproductible</strong>, en évaluant d’abord la sensibilité sur les tumeurs malignes plutôt que l’exactitude globale.</p></section>
+<section id="architecture" aria-labelledby="h-architecture"><h2 id="h-architecture">Architecture</h2><ol class="flow">
+<li><b>Données</b><span>569 × 30 variables</span></li>
+<li class="sv"><b>Nettoyage</b><span>Identifiant retiré</span><span>Cible encodée</span></li>
+<li class="ml"><b>Modèle</b><span>Régression logistique (glm)</span><span>Découpage stratifié 80 / 20</span></li>
+<li class="gd"><b>Évaluation</b><span>Confusion, ROC, AUC</span></li>
+<li><b>Rapport</b><span>R Markdown, HTML</span></li>
+</ol></section>
+<section id="demarche" aria-labelledby="h-demarche"><h2 id="h-demarche">Méthode</h2><ul>
+<li>Nettoyage : suppression des valeurs manquantes et de l’identifiant, encodage de la cible.</li>
+<li>Exploration : statistiques descriptives, matrice de corrélation, distribution des diagnostics, relation taille / texture.</li>
+<li>Séparation stratifiée 80 / 20 avec caret (456 observations d’entraînement, 113 de test).</li>
+<li>Régression logistique (<code>glm</code>) sur l’ensemble des variables.</li>
+<li>Évaluation : matrice de confusion, exactitude, sensibilité, spécificité, courbe ROC et AUC avec pROC.</li>
+</ul></section>
+<section id="technologies" aria-labelledby="h-technologies"><h2 id="h-technologies">Technologies et rôle de chacune</h2><dl class="tech"><dt>R, tidyverse</dt><dd>Préparation et exploration</dd><dt>caret</dt><dd>Découpage stratifié, matrice de confusion</dd><dt>pROC</dt><dd>Courbe ROC et AUC</dd><dt>ggplot2, corrplot</dt><dd>Visualisations</dd><dt>R Markdown</dt><dd>Rapport reproductible exporté en HTML</dd></dl></section>
+<section id="resultats" aria-labelledby="h-resultats"><h2 id="h-resultats">Résultats</h2><div class="tw"><table class="data"><caption>Matrice de confusion sur le jeu de test (113 observations, seuil 0,5)</caption>
+<thead><tr><th scope="col"></th><th scope="col" class="n">Réel bénin</th><th scope="col" class="n">Réel malin</th></tr></thead><tbody>
+<tr><th scope="row">Prédit bénin</th><td class="n">64</td><td class="n">0</td></tr>
+<tr><th scope="row">Prédit malin</th><td class="n">7</td><td class="n">42</td></tr>
+</tbody></table></div>
+<ul class="res">
+<li>AUC de 0,96 et exactitude de 93,8 %.</li>
+<li>Les 42 tumeurs malignes du jeu de test sont détectées ; 7 tumeurs bénignes sont signalées à tort.</li>
+<li>Dans un contexte médical, ce compromis va dans le bon sens : une fausse alerte coûte un examen complémentaire, une tumeur manquée coûte beaucoup plus.</li>
+</ul></section>
+<section id="images" aria-labelledby="h-images"><h2 id="h-images">En images</h2><div class="gallery"><figure class="shot wide"><a class="zoom" href="../img/r-roc.webp" data-cap="Courbe ROC sur le jeu de test (AUC 0,96)"><img src="../img/r-roc.webp" alt="Courbe ROC sur le jeu de test (AUC 0,96)" width="1152" height="1152" loading="lazy" decoding="async"></a><figcaption>Courbe ROC sur le jeu de test (AUC 0,96)</figcaption></figure><figure class="shot"><a class="zoom" href="../img/r-dispersion.webp" data-cap="Taille et texture des tumeurs selon le diagnostic"><img src="../img/r-dispersion.webp" alt="Taille et texture des tumeurs selon le diagnostic" width="1152" height="768" loading="lazy" decoding="async"></a><figcaption>Taille et texture des tumeurs selon le diagnostic</figcaption></figure><figure class="shot"><a class="zoom" href="../img/r-correlations.webp" data-cap="Matrice de corrélation des 30 variables : rayon, périmètre et surface sont presque redondants"><img src="../img/r-correlations.webp" alt="Matrice de corrélation des 30 variables : rayon, périmètre et surface sont presque redondants" width="1536" height="1152" loading="lazy" decoding="async"></a><figcaption>Matrice de corrélation des 30 variables : rayon, périmètre et surface sont presque redondants</figcaption></figure></div><p class="muted small">Sélectionnez une image pour l’agrandir.</p></section>
+<section id="retenu" aria-labelledby="h-retenu"><h2 id="h-retenu">Limites et pistes d’amélioration</h2><ul>
+<li>Le modèle n’a pas convergé et ses coefficients sont instables : les 30 variables sont très corrélées (rayon, périmètre et surface mesurent presque la même chose) et séparent presque parfaitement les classes.</li>
+<li>Pistes : sélection de variables ou régression pénalisée (Ridge, Lasso), validation croisée, comparaison avec Random Forest.</li>
+<li>Jeu de données public très étudié : ce projet démontre une méthode d’évaluation, pas une performance exceptionnelle.</li>
+</ul></section>
+<section id="ressources" aria-labelledby="h-ressources"><h2 id="h-ressources">Démonstration et code</h2><div class="res-links"><a class="btn btn-primary" href="https://github.com/payebie/classification-tumeurs-r" target="_blank" rel="noopener">Code sur GitHub</a><a class="btn" href="../rapports/classification-tumeurs-r.html" target="_blank" rel="noopener">Rapport R Markdown (HTML)</a><a class="btn" href="../code/classification-tumeurs.Rmd" download>Télécharger le code R Markdown</a></div><p class="muted small">Tous mes dépôts : <a href="https://github.com/payebie" target="_blank" rel="noopener">github.com/payebie</a></p></section>
+<nav class="pn" aria-label="Autres études de cas"><a href="orbitel-churnstop.html"><span>Étude de cas précédente</span>Orbitel / ChurnStop</a><a href="relancebot.html"><span>Étude de cas suivante</span>RelanceBot</a></nav>
+</article>
+</div>
+</main>
+<footer class="site-foot">
+<div class="wrap foot-in">
+<div><b>Armand Ayebie</b><span>Data &amp; AI Engineer, Paris</span></div>
+<ul class="foot-links">
+<li><a href="mailto:payebie1@gmail.com">payebie1@gmail.com</a></li>
+<li><a href="https://www.linkedin.com/in/armand-ayebie/" target="_blank" rel="noopener">LinkedIn</a></li>
+<li><a href="https://github.com/payebie" target="_blank" rel="noopener">GitHub</a></li>
+<li><a href="../cv/CV-Armand-Ayebie.pdf" data-cv download>CV (PDF)</a></li>
+<li><a href="https://github.com/payebie/payebie.github.io" target="_blank" rel="noopener">Code du site</a></li>
+</ul>
+</div>
+</footer>
+<dialog class="lb" id="lb" aria-label="Image agrandie">
+<img alt="" src="data:,">
+<p></p>
+<div class="lb-bar"><button type="button" class="lb-prev" aria-label="Image précédente">‹</button><button type="button" class="lb-close" aria-label="Fermer">×</button><button type="button" class="lb-next" aria-label="Image suivante">›</button></div>
+</dialog>
+<script src="../app.js" defer></script>
+</body>
+</html>

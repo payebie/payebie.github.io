@@ -1,18 +1,103 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>API REST de transactions bancaires, Armand Ayebie</title><meta name="description" content="API Python documentée avec FastAPI, cache LRU et interface Streamlit."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap">
-<link rel="stylesheet" href="../style.css"><script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script></head>
-<body><header class="nav"><a class="brand" href="../index.html">Armand A.</a>
-<nav class="links" aria-label="Sections"><a href="../index.html#a-propos">À propos</a><a href="../index.html#impact">Impact</a><a href="../index.html#parcours">Parcours</a><a href="../index.html#projets">Projets</a><a href="../index.html#competences">Compétences</a></nav>
-<div class="nright"><a class="ico" href="https://www.linkedin.com/in/armand-ayebie/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor"  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.063 2.063 0 1 1 0-4.126 2.063 2.063 0 0 1 0 4.126zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a class="ico" href="https://github.com/payebie" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor"  d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
-<button id="theme" class="ico" aria-label="Changer de thème"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
-<a class="pill dark" href="../index.html#contact">Contact</a></div></header><main class="detail"><header class="phead dark-sec c-api"><div class="wrap"><a class="back" href="../index.html#projets">Tous les projets</a>
-<p class="lab h-in" style="--d:0">// Projet</p><h1 class="h-in" style="--d:1">API REST de transactions bancaires</h1><p class="sub h-in" style="--d:2">Projet collaboratif</p><div class="cats h-in" style="--d:2"><span class="cat c-api">API</span><span class="cat c-de">Data Engineering</span></div>
-<div class="kgrid h-in" style="--d:3"><div class="itile s"><b class="num">FastAPI</b><p>framework</p></div><div class="itile s"><b class="num">Swagger</b><p>documentation</p></div></div></div></header>
-<div class="wrap narrow c-api"><div class="tags ptags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Swagger</span><span class="tag">Streamlit</span><span class="tag">GitHub</span></div>
-<nav class="toc" aria-label="Sections de la page"><a href="#contexte">Contexte</a><a href="#demarche">Démarche</a><a href="#resultats">Résultats</a><a href="#ressources">Rapport et code</a></nav>
-<section id="contexte"><h2 class="rv">Contexte</h2><p>Exposer des transactions bancaires via une API propre, documentée et utilisable par une interface.</p></section><section id="demarche"><h2 class="rv">Démarche</h2><ul class=""><li>API REST avec FastAPI et documentation Swagger.</li><li>Cache LRU.</li><li>Interface Streamlit.</li><li>Travail collaboratif sur GitHub.</li></ul></section><section id="resultats"><h2 class="rv">Résultats</h2><ul class="res"><li>API documentée et testable depuis Swagger.</li></ul></section><section id="ressources"><h2 class="rv">Rapport et code</h2><div class="cta"><a class="pill dark" href="https://github.com/payebie/banking-api-streamlit" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor"  d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>Code sur GitHub</span></a></div><p class="muted">Tous mes dépôts : <a href="https://github.com/payebie" target="_blank" rel="noopener">github.com/payebie</a></p></section>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API REST de transactions bancaires, étude de cas | Armand Ayebie</title>
+<meta name="description" content="API REST FastAPI de transactions bancaires (projet d’équipe) : interface Streamlit de 7 pages et mise en cache LRU d’une route de statistiques.">
+<meta name="author" content="Armand Ayebie">
+<link rel="canonical" href="https://payebie.github.io/projets/api-transactions.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Armand Ayebie, Data &amp; AI Engineer">
+<meta property="og:title" content="API REST de transactions bancaires, étude de cas | Armand Ayebie">
+<meta property="og:description" content="API REST FastAPI de transactions bancaires (projet d’équipe) : interface Streamlit de 7 pages et mise en cache LRU d’une route de statistiques.">
+<meta property="og:url" content="https://payebie.github.io/projets/api-transactions.html">
+<meta property="og:image" content="https://payebie.github.io/img/og-armand-ayebie.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Armand Ayebie, Data &amp; AI Engineer : de la source à la décision">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F4F5F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1116" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","name":"API REST de transactions bancaires","description":"API REST FastAPI de transactions bancaires (projet d’équipe) : interface Streamlit de 7 pages et mise en cache LRU d’une route de statistiques.","url":"https://payebie.github.io/projets/api-transactions.html","inLanguage":"fr-FR","author":{"@type":"Person","name":"Armand Ayebie","url":"https://payebie.github.io/"},"keywords":"Python, FastAPI, Swagger, functools.lru_cache, Streamlit, Plotly, requests, GitHub"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://payebie.github.io/"},{"@type":"ListItem","position":2,"name":"Projets","item":"https://payebie.github.io/index.html#projets"},{"@type":"ListItem","position":3,"name":"API REST de transactions bancaires","item":"https://payebie.github.io/projets/api-transactions.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-head">
+<div class="wrap head-in">
+<a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#13171D"/><path d="M6 17 L13 9 L20 17" fill="none" stroke="#5B6470" stroke-width="1.6"/><circle cx="6" cy="17" r="2.6" fill="#D08B55"/><circle cx="13" cy="9" r="2.6" fill="#A9B5C3"/><circle cx="20" cy="17" r="2.6" fill="#E4B847"/></svg><span>Armand Ayebie</span></a>
+<nav class="menu" id="menu" aria-label="Navigation principale"><a href="../index.html#projets">Projets</a><a href="../index.html#ia">IA</a><a href="../index.html#parcours">Expérience</a><a href="../index.html#competences">Compétences</a><a href="../index.html#formation">Formation</a><a href="../index.html#contact">Contact</a></nav>
+<div class="head-actions">
+<a class="btn btn-sm btn-cv" href="../cv/CV-Armand-Ayebie.pdf" data-cv download><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg><span>CV</span></a>
+<button class="icon-btn" id="theme" type="button" aria-label="Thème sombre" aria-pressed="false"><svg class="theme-ico-light" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="theme-ico-dark" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+<button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div>
+</header>
+<main id="contenu">
+<header class="case-head cat-auto">
+<div class="wrap">
+<nav aria-label="Fil d’Ariane"><ol class="crumbs"><li><a href="../index.html">Accueil</a></li><li><a href="../index.html#projets">Projets</a></li><li aria-current="page">API REST de transactions bancaires</li></ol></nav>
+<h1>API REST de transactions bancaires</h1>
+<p class="summary">API FastAPI d’équipe sur des transactions bancaires. Ma part : l’interface Streamlit de 7 pages qui consomme l’API, et la mise en cache d’une route de statistiques.</p>
+<dl class="case-meta"><div><dt>Contexte</dt><dd>Projet académique, module Python, MBA</dd></div><div><dt>Équipe</dt><dd>4 personnes</dd></div><div><dt>Période</dt><dd>Nov. 2025 – févr. 2026</dd></div><div><dt>Ma part</dt><dd>Interface Streamlit, cache de /api/stats/daily</dd></div></dl>
+<ul class="cats" aria-label="Catégories"><li class="cat-auto">Automatisation &amp; API</li><li class="cat-de">Data &amp; Analytics Engineering</li><li class="cat-bi">Data Analytics &amp; BI</li></ul>
+<div class="kpis"><figure class="kpi"><b>~3 s → ~0,01 s</b><span>temps de réponse de <code>GET /api/stats/daily</code> après mise en cache</span><figcaption class="src">Source : Mesure indiquée dans mon commit, <a href="https://github.com/CamilleThauvin/projet_python_2_mba/commit/525bf17c668443105cc7b40765397ff3ae6451cf" target="_blank" rel="noopener">voir le commit</a></figcaption></figure><figure class="kpi"><b>7</b><span>pages dans l’interface Streamlit</span><figcaption class="src">Source : README du dépôt, <a href="https://github.com/payebie/banking-api-streamlit" target="_blank" rel="noopener">GitHub</a></figcaption></figure><figure class="kpi"><b>30</b><span>combinaisons de paramètres gardées en cache</span><figcaption class="src">Source : <code>@lru_cache(maxsize=30)</code>, <a href="https://github.com/CamilleThauvin/projet_python_2_mba/commit/525bf17c668443105cc7b40765397ff3ae6451cf" target="_blank" rel="noopener">commit</a></figcaption></figure></div>
+</div>
+</header>
+<nav class="toc" aria-label="Sommaire de l’étude de cas"><div class="wrap"><ol><li><a href="#contexte">Contexte</a></li><li><a href="#objectif">Objectif</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#demarche">Méthode</a></li><li><a href="#technologies">Technologies</a></li><li><a href="#resultats">Résultats</a></li><li><a href="#retenu">Limites</a></li><li><a href="#ressources">Démonstration</a></li></ol></div></nav>
+<div class="wrap">
+<article class="case cat-auto">
+<section id="contexte" aria-labelledby="h-contexte"><h2 id="h-contexte">Contexte</h2><p>Exposer un jeu de transactions bancaires (opérations, clients, indicateurs de fraude) via une API propre, documentée et testée, puis la rendre utilisable par des profils non techniques.</p></section>
+<section id="objectif" aria-labelledby="h-objectif"><h2 id="h-objectif">Objectif</h2><p>Livrer en équipe une API FastAPI documentée par Swagger. Ma contribution : <strong>l’interface métier qui consomme l’API</strong>, et l’accélération d’une route de statistiques trop lente.</p></section>
+<section id="architecture" aria-labelledby="h-architecture"><h2 id="h-architecture">Architecture</h2><ol class="flow">
+<li><b>Dataset</b><span>Transactions, clients, labels de fraude</span></li>
+<li class="br"><b>API FastAPI</b><span>Routes transactions, clients, stats, fraude</span><span>Documentation Swagger</span></li>
+<li class="sv"><b>Cache</b><span><code>@lru_cache</code> sur les agrégats</span></li>
+<li class="au"><b>Client HTTP</b><span><code>requests</code>, contrôle de santé</span></li>
+<li class="gd"><b>Streamlit</b><span>7 pages, Plotly</span><span>Export CSV</span></li>
+</ol></section>
+<section id="demarche" aria-labelledby="h-demarche"><h2 id="h-demarche">Méthode</h2><ul>
+<li>Interface Streamlit en 7 pages : vue d’ensemble (KPI, taux de fraude), transactions paginées avec filtres et export CSV, statistiques (par type, quotidiennes, distribution des montants), détection de fraude par formulaire, profils clients, recherche multicritère, test manuel de toutes les routes.</li>
+<li>Vérification de la disponibilité de l’API au démarrage (<code>/system/health</code>), avec la commande de lancement affichée si elle ne répond pas.</li>
+<li>Mise en cache de <code>GET /api/stats/daily</code> avec <code>functools.lru_cache</code> (jusqu’à 30 combinaisons de jours), ajout d’un paramètre <code>days</code> et mise à jour de la purge du cache.</li>
+<li>Travail en équipe par branches et pull requests sur GitHub.</li>
+</ul></section>
+<section id="technologies" aria-labelledby="h-technologies"><h2 id="h-technologies">Technologies et rôle de chacune</h2><dl class="tech"><dt>FastAPI, Swagger</dt><dd>API d’équipe et documentation interactive</dd><dt>functools.lru_cache</dt><dd>Cache mémoire des statistiques quotidiennes</dd><dt>Streamlit, Plotly</dt><dd>Interface métier et graphiques interactifs</dd><dt>requests, pandas</dt><dd>Appels à l’API et mise en forme des réponses</dd><dt>GitHub</dt><dd>Branches, pull requests, intégration continue de l’équipe</dd></dl></section>
+<section id="resultats" aria-labelledby="h-resultats"><h2 id="h-resultats">Résultats</h2><ul class="res">
+<li>Route <code>/api/stats/daily</code> ramenée d’environ 3 secondes à environ 0,01 seconde une fois en cache.</li>
+<li>Interface utilisable sans connaître l’API : chaque route est testable depuis l’écran.</li>
+<li>L’API d’équipe est testée avec pytest et intégrée en continu sur GitHub Actions.</li>
+</ul></section>
 
-<nav class="pn" aria-label="Autres projets"><a href="relancebot.html"><span>Projet précédent</span>RelanceBot</a><a href="lakehouse-bouygues.html"><span>Projet suivant</span>Lakehouse pour le contrôle interne des actifs immobilisés</a></nav></div></main>
-<footer class="foot"><div class="wrap fin"><div><b>Armand Ayebie</b><span>Analytics Engineer</span></div><nav aria-label="Liens"><a href="https://www.linkedin.com/in/armand-ayebie/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/payebie" target="_blank" rel="noopener">GitHub</a><a href="mailto:payebie1@gmail.com">E-mail</a><a href="tel:+33759535027">+33 7 59 53 50 27</a></nav><a class="top" href="#">Haut de page <span class="upc"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5 M6 11l6-6 6 6"/></svg></span></a></div></footer>
-<dialog id="lb" aria-label="Image agrandie"><button class="lbx" aria-label="Fermer">×</button><img alt=""><p></p><div class="lbn"><button class="lbp" aria-label="Image précédente">‹</button><button class="lbnx" aria-label="Image suivante">›</button></div></dialog>
-<script src="../app.js"></script></body></html>
+<section id="retenu" aria-labelledby="h-retenu"><h2 id="h-retenu">Limites et pistes d’amélioration</h2><ul>
+<li>Le cache LRU vit en mémoire d’un seul processus : avec plusieurs workers, un cache partagé (Redis) serait nécessaire, avec une règle d’invalidation explicite.</li>
+<li>L’adresse de l’API est écrite en dur dans l’interface ; une variable d’environnement permettrait de la déployer.</li>
+<li>La mesure « ~3 s → ~0,01 s » vient de mon commit : c’est un ordre de grandeur, pas un benchmark répété.</li>
+</ul></section>
+<section id="ressources" aria-labelledby="h-ressources"><h2 id="h-ressources">Démonstration et code</h2><div class="res-links"><a class="btn btn-primary" href="https://github.com/payebie/banking-api-streamlit" target="_blank" rel="noopener">Interface Streamlit (mon dépôt)</a><a class="btn" href="https://github.com/CamilleThauvin/projet_python_2_mba" target="_blank" rel="noopener">API de l’équipe</a><a class="btn" href="https://github.com/CamilleThauvin/projet_python_2_mba/commit/525bf17c668443105cc7b40765397ff3ae6451cf" target="_blank" rel="noopener">Commit du cache</a></div><p class="muted small">Tous mes dépôts : <a href="https://github.com/payebie" target="_blank" rel="noopener">github.com/payebie</a></p></section>
+<nav class="pn" aria-label="Autres études de cas"><a href="relancebot.html"><span>Étude de cas précédente</span>RelanceBot</a><a href="lakehouse-bouygues.html"><span>Étude de cas suivante</span>Lakehouse pour le contrôle interne des actifs immobilisés</a></nav>
+</article>
+</div>
+</main>
+<footer class="site-foot">
+<div class="wrap foot-in">
+<div><b>Armand Ayebie</b><span>Data &amp; AI Engineer, Paris</span></div>
+<ul class="foot-links">
+<li><a href="mailto:payebie1@gmail.com">payebie1@gmail.com</a></li>
+<li><a href="https://www.linkedin.com/in/armand-ayebie/" target="_blank" rel="noopener">LinkedIn</a></li>
+<li><a href="https://github.com/payebie" target="_blank" rel="noopener">GitHub</a></li>
+<li><a href="../cv/CV-Armand-Ayebie.pdf" data-cv download>CV (PDF)</a></li>
+<li><a href="https://github.com/payebie/payebie.github.io" target="_blank" rel="noopener">Code du site</a></li>
+</ul>
+</div>
+</footer>
+<script src="../app.js" defer></script>
+</body>
+</html>
