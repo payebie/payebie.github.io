@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://payebie.github.io/sitemap.xml
