@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://payebie.github.io/</loc><lastmod>2026-12-06</lastmod><priority>1.0</priority></url>
-  <url><loc>https://payebie.github.io/projets/lakehouse-bouygues.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://payebie.github.io/projets/dq-compass.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://payebie.github.io/projets/data-qualifier.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://payebie.github.io/projets/pipeline-ml-cloud.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://payebie.github.io/projets/orbitel-churnstop.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://payebie.github.io/projets/classification-tumeurs-r.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://payebie.github.io/projets/relancebot.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://payebie.github.io/projets/api-transactions.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://payebie.github.io/</loc><lastmod>2026-12-09</lastmod><priority>1.0</priority></url>
+  <url><loc>https://payebie.github.io/projets/lakehouse-bouygues.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://payebie.github.io/projets/rag-dbt.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://payebie.github.io/projets/dq-compass.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://payebie.github.io/projets/data-qualifier.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://payebie.github.io/projets/pipeline-ml-cloud.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://payebie.github.io/projets/orbitel-churnstop.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://payebie.github.io/projets/classification-tumeurs-r.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://payebie.github.io/projets/relancebot.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://payebie.github.io/projets/api-transactions.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
 </urlset>
