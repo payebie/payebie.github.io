@@ -443,6 +443,9 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .tech dt{display:flex;align-items:flex-start;gap:.55rem}
 .tech dt .ti-i{width:18px;height:18px;margin-top:.22rem}
 
+.mtrack b{display:inline-flex;align-items:center;gap:.6rem;font-weight:600}
+.mtrack .ti-i{width:19px;height:19px;color:var(--goldt)}
+
 /* responsive des ajouts (après leurs règles de base) */
 @media (max-width:980px){
   .nav .mbtn{display:grid}
