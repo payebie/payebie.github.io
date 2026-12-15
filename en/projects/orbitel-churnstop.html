@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbitel / ChurnStop, case study | Armand Ayebie</title>
+<meta name="description" content="Orbitel / ChurnStop: churn model optimised on a business cost (false negative €200, false positive €50), total cost cut by 45%.">
+<meta name="author" content="Armand Ayebie">
+<link rel="canonical" href="https://payebie.github.io/en/projects/orbitel-churnstop.html">
+<link rel="alternate" hreflang="fr" href="https://payebie.github.io/projets/orbitel-churnstop.html">
+<link rel="alternate" hreflang="en" href="https://payebie.github.io/en/projects/orbitel-churnstop.html">
+<link rel="alternate" hreflang="x-default" href="https://payebie.github.io/projets/orbitel-churnstop.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:site_name" content="Armand Ayebie, Data &amp; AI Engineer">
+<meta property="og:title" content="Orbitel / ChurnStop, case study | Armand Ayebie">
+<meta property="og:description" content="Orbitel / ChurnStop: churn model optimised on a business cost (false negative €200, false positive €50), total cost cut by 45%.">
+<meta property="og:url" content="https://payebie.github.io/en/projects/orbitel-churnstop.html">
+<meta property="og:image" content="https://payebie.github.io/img/og-armand-ayebie-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3F2EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","name":"Orbitel / ChurnStop","description":"Orbitel / ChurnStop: churn model optimised on a business cost (false negative €200, false positive €50), total cost cut by 45%.","url":"https://payebie.github.io/en/projects/orbitel-churnstop.html","inLanguage":"en","author":{"@type":"Person","name":"Armand Ayebie","url":"https://payebie.github.io/"},"keywords":"Python, pandas, scikit-learn, Logistic regression, Random Forest, Matplotlib"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://payebie.github.io/en/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://payebie.github.io/en/index.html#projets"},{"@type":"ListItem","position":3,"name":"Orbitel / ChurnStop","item":"https://payebie.github.io/en/projects/orbitel-churnstop.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Skip to content</a>
+<header class="nav"><a class="brand" href="../index.html">Armand A.</a>
+<nav class="links" id="menu" aria-label="Sections"><a href="../index.html#a-propos">About</a><a href="../index.html#impact">Impact</a><a href="../index.html#projets">Projects</a><a href="../index.html#ia">AI</a><a href="../index.html#parcours">Experience</a><a href="../index.html#competences">Skills</a><a class="mcv" href="../../cv/CV-Armand-Ayebie.pdf" download>Download CV (French)</a></nav>
+<div class="nright"><a class="ico" href="https://www.linkedin.com/in/armand-ayebie/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a class="ico" href="https://github.com/payebie" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.01-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22l-.01 3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg></a><a class="ico" href="../../cv/CV-Armand-Ayebie.pdf" download aria-label="Download CV (PDF, in French)"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg></a>
+<a class="ico lang" href="../../projets/orbitel-churnstop.html" hreflang="fr" lang="fr" aria-label="Version française" title="Version française">FR</a><button id="theme" class="ico" type="button" aria-label="Dark theme" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+<button id="menu-btn" class="ico mbtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="pill dark" href="../index.html#contact">Contact</a></div></header>
+<main id="contenu" class="detail">
+<header class="phead dark-sec c-ml">
+<div class="wrap"><nav aria-label="Breadcrumb"><a class="back" href="../index.html#projets">All projects</a></nav>
+<p class="lab h-in" style="--d:0">// Academic project</p>
+<h1 class="h-in" style="--d:1">Orbitel / ChurnStop</h1>
+<p class="sub h-in" style="--d:2">A churn model optimised on the cost of errors rather than a technical score: cost almost halved, 10 churners detected out of 12 instead of 2.</p>
+<div class="cats h-in" style="--d:2"><span class="cat c-ml">Machine Learning</span></div>
+<dl class="pmeta h-in" style="--d:3"><div><dt>Context</dt><dd>Academic project, MBA Big Data &amp; AI</dd></div><div><dt>Team</dt><dd>Small-group project</dd></div><div><dt>Data</dt><dd>105 customers for training, 40 for testing</dd></div><div><dt>Code</dt><dd>Public on GitHub</dd></div></dl>
+<div class="kgrid h-in" style="--d:3"><div class="itile s"><b class="num">-45%</b><p>total cost: €2,350 → €1,300</p><small class="ksrc">Source: Notebook, summary table, <a href="../../rapports/orbitel-churn.html">see the notebook</a> (in French)</small></div><div class="itile s"><b class="num">10 / 12</b><p>churners detected, against 2 with the initial model</p><small class="ksrc">Source: Notebook, threshold optimisation, <a href="../../rapports/orbitel-churn.html">see the notebook</a> (in French)</small></div><div class="itile s"><b class="num">0.357 → 0.696</b><p>AUC from the initial model to the selected one</p><small class="ksrc">Source: Notebook, summary table, <a href="../../rapports/orbitel-churn.html">see the notebook</a> (in French)</small></div></div>
+</div>
+</header>
+<div class="wrap narrow c-ml">
+<div class="tags ptags" aria-label="Technologies"><span class="tag ti"><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg>Python</span><span class="tag ti"><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg>pandas</span><span class="tag ti"><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 20 6"/><circle cx="7" cy="13" r="1.4"/><circle cx="10.5" cy="8.5" r="1.4"/><circle cx="14.5" cy="14" r="1.4"/><circle cx="18" cy="9.5" r="1.4"/></svg>scikit-learn</span><span class="tag ti"><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 20 6"/><circle cx="7" cy="13" r="1.4"/><circle cx="10.5" cy="8.5" r="1.4"/><circle cx="14.5" cy="14" r="1.4"/><circle cx="18" cy="9.5" r="1.4"/></svg>Logistic regression</span><span class="tag ti"><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 20 6"/><circle cx="7" cy="13" r="1.4"/><circle cx="10.5" cy="8.5" r="1.4"/><circle cx="14.5" cy="14" r="1.4"/><circle cx="18" cy="9.5" r="1.4"/></svg>Random Forest</span><span class="tag ti"><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 16.5v-5M12 16.5V6.5M17 16.5v-8"/></svg>Matplotlib</span></div>
+<nav class="toc" aria-label="Case study contents"><a href="#contexte">Context</a><a href="#objectif">Objective</a><a href="#architecture">Architecture</a><a href="#demarche">Method</a><a href="#technologies">Technologies</a><a href="#resultats">Results</a><a href="#images">Images</a><a href="#retenu">Limits</a><a href="#ressources">Demo</a></nav>
+<section id="contexte" aria-labelledby="h-contexte"><h2 class="rv" id="h-contexte">Context</h2><p>An internal churn prediction model detected 2 churners out of 12 and did not converge.</p>
+<p>A false negative (a lost customer not detected) costs €200, a false positive (an unnecessary retention action) €50. Optimising AUC alone does not reflect that cost.</p></section>
+<section id="objectif" aria-labelledby="h-objectif"><h2 class="rv" id="h-objectif">Objective</h2><p>Choose the model and decision threshold that <strong>minimise the cost to the business</strong>, then explain it to a non-technical manager.</p></section>
+<section id="architecture" aria-labelledby="h-architecture"><h2 class="rv" id="h-architecture">Architecture</h2><div class="flow rv">
+<div><b>Data</b><small>Customers, complaints, satisfaction</small></div>
+<div class="sv"><b>Diagnosis</b><small>Initial model: AUC 0.357</small><small>85% of the cost from false negatives</small></div>
+<div class="ml"><b>Fix</b><small>Scaling, convergence</small><small>Class weighting</small></div>
+<div class="ml"><b>Business feature</b><small>“frustration”</small></div>
+<div class="gd"><b>Threshold</b><small>0.1 to 0.9</small><small>Minimum cost</small></div>
+</div></section>
+<section id="demarche" aria-labelledby="h-demarche"><h2 class="rv" id="h-demarche">Method</h2><ul>
+<li>Diagnosis of the initial model: AUC 0.357, cost €2,350, 85% of it due to false negatives.</li>
+<li>Fix: scaling (StandardScaler), guaranteed convergence (<code>max_iter</code>), class weighting (31% churners in training).</li>
+<li>Feature engineering: a “frustration” feature (more than 5 complaints and satisfaction below 2.5). In the training sample, every frustrated customer churned.</li>
+<li>Decision threshold optimised between 0.1 and 0.9 to minimise total cost, then presented to a non-technical manager.</li>
+<li>Random Forest tested as an alternative and set aside: at the chosen threshold, it classified every customer as a churner.</li>
+</ul></section>
+<section id="technologies" aria-labelledby="h-technologies"><h2 class="rv" id="h-technologies">Technologies and the role of each</h2><dl class="tech"><dt><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span>Python, pandas</span></dt><dd>Preparation and creation of the business feature</dd><dt><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 20 6"/><circle cx="7" cy="13" r="1.4"/><circle cx="10.5" cy="8.5" r="1.4"/><circle cx="14.5" cy="14" r="1.4"/><circle cx="18" cy="9.5" r="1.4"/></svg><span>scikit-learn</span></dt><dd>Logistic regression, Random Forest, metrics, confusion matrix</dd><dt><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 16.5v-5M12 16.5V6.5M17 16.5v-8"/></svg><span>Matplotlib, seaborn</span></dt><dd>Cost curve by threshold, ROC, feature importance</dd></dl></section>
+<section id="resultats" aria-labelledby="h-resultats"><h2 class="rv" id="h-resultats">Results</h2><div class="tw rv"><table class="data"><caption>Model comparison on the test set (40 customers)</caption>
+<thead><tr><th scope="col">Model</th><th scope="col" class="n">AUC</th><th scope="col" class="n">False negatives</th><th scope="col" class="n">False positives</th><th scope="col" class="n">Cost</th></tr></thead><tbody>
+<tr><td>Initial model (threshold 0.5)</td><td class="n">0.357</td><td class="n">10</td><td class="n">7</td><td class="n">€2,350</td></tr>
+<tr><td>Fixed logistic regression</td><td class="n">0.542</td><td class="n">11</td><td class="n">4</td><td class="n">€2,400</td></tr>
+<tr><td>Random Forest (threshold 0.1)</td><td class="n">0.573</td><td class="n">0</td><td class="n">28</td><td class="n">€1,400</td></tr>
+<tr class="kept"><td>+ frustration, threshold 0.1 (selected)</td><td class="n">0.696</td><td class="n">2</td><td class="n">18</td><td class="n">€1,300</td></tr>
+</tbody></table></div>
+<ul class="res">
+<li>Total cost cut by 45%: from €2,350 to €1,300.</li>
+<li>10 churners detected out of 12, against 2 at the start.</li>
+<li>Predictions produced for 40 new customers.</li>
+</ul></section>
+<section id="images" aria-labelledby="h-images"><h2 class="rv" id="h-images">Images</h2><div class="gallery"><figure class="shot rv wide"><a class="zoom" href="../../img/orbitel-cout-seuil.webp" data-cap="Business cost by decision threshold: the minimum is reached at 0.1"><img src="../../img/orbitel-cout-seuil.webp" alt="Business cost by decision threshold: the minimum is reached at 0.1" width="1289" height="390" loading="lazy" decoding="async"></a><figcaption>Business cost by decision threshold: the minimum is reached at 0.1</figcaption></figure><figure class="shot rv"><a class="zoom" href="../../img/orbitel-confusion-initiale.webp" data-cap="Confusion matrix of the initial model: 10 churners missed out of 12"><img src="../../img/orbitel-confusion-initiale.webp" alt="Confusion matrix of the initial model: 10 churners missed out of 12" width="421" height="390" loading="lazy" decoding="async"></a><figcaption>Confusion matrix of the initial model: 10 churners missed out of 12</figcaption></figure></div><p class="muted">Select an image to enlarge it.</p></section>
+<section id="retenu" aria-labelledby="h-retenu"><h2 class="rv" id="h-retenu">Limits and next steps</h2><ul>
+<li>The best model is not the one with the best technical score, but the one that costs least: here, accepting more false alarms pays off.</li>
+<li>105 training and 40 test observations: the results need to be confirmed on a larger volume, with cross-validation.</li>
+<li>At threshold 0.1 the cost is the same as at 0.4 and 0.5 (€1,300): with so little data, the threshold choice remains fragile.</li>
+</ul></section>
+<section id="ressources" aria-labelledby="h-ressources"><h2 class="rv" id="h-ressources">Demo and code</h2><div class="res-links"><a class="pill dark" href="https://github.com/payebie/orbitel-churn" target="_blank" rel="noopener">Code on GitHub</a><a class="pill line" href="../../rapports/orbitel-churn.html" target="_blank" rel="noopener">Annotated notebook (HTML, in French)</a><a class="pill line" href="../../code/orbitel-churn.ipynb" download>Download the notebook</a></div><p class="muted">All my repositories: <a href="https://github.com/payebie" target="_blank" rel="noopener">github.com/payebie</a></p></section>
+<nav class="pn" aria-label="Other case studies"><a href="pipeline-ml-cloud.html"><span>Previous case study</span>ML pipeline in Snowflake</a><a href="classification-tumeurs-r.html"><span>Next case study</span>Tumour classification in R</a></nav>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap fin">
+<div><b>Armand Ayebie</b><span>Data &amp; AI Engineer, Paris</span></div>
+<nav aria-label="Links"><a href="https://www.linkedin.com/in/armand-ayebie/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/payebie" target="_blank" rel="noopener">GitHub</a><a href="mailto:payebie1@gmail.com">E-mail</a><a href="../../cv/CV-Armand-Ayebie.pdf" download>CV (PDF, French)</a><a href="https://github.com/payebie/payebie.github.io" target="_blank" rel="noopener">Site source code</a></nav><a class="top" href="#">Back to top <span class="upc"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5 M6 11l6-6 6 6"/></svg></span></a></div></footer>
+<dialog id="lb" aria-label="Enlarged image"><button class="lbx" type="button" aria-label="Close">×</button><img alt="" src="data:,">
+<p></p>
+<div class="lbn"><button class="lbp" type="button" aria-label="Previous image">‹</button><button class="lbnx" type="button" aria-label="Next image">›</button></div></dialog>
+<script src="../../app.js" defer></script>
+</body>
+</html>

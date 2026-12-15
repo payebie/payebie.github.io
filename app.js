@@ -3,6 +3,7 @@
 (function () {
 "use strict";
 var R = document.documentElement, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+var EN = (R.lang || "").slice(0, 2) === "en";
 function $(s, c) { return (c || document).querySelector(s); }
 function $$(s, c) { return [].slice.call((c || document).querySelectorAll(s)); }
 function norm(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
@@ -57,9 +58,9 @@ function run(updateUrl) {
   });
   chips.forEach(function (c) { var on = c.dataset.filter === state.cat; c.classList.toggle("on", on); c.setAttribute("aria-pressed", String(on)); });
   if (countEl) {
-    var t = n + (n > 1 ? " projets" : " projet");
-    if (state.cat !== "all") t += " en " + label(state.cat);
-    if (state.q) t += " pour « " + state.q + " »";
+    var t = EN ? n + (n === 1 ? " project" : " projects") : n + (n > 1 ? " projets" : " projet");
+    if (state.cat !== "all") t += (EN ? " in " : " en ") + label(state.cat);
+    if (state.q) t += EN ? " for “" + state.q + "”" : " pour « " + state.q + " »";
     countEl.textContent = t;
   }
   if (empty) empty.hidden = n > 0;
@@ -112,14 +113,17 @@ if (ln) {
 }
 
 /* compteurs : anime chaque nombre du texte, puis remet le texte exact */
-var NUM = /\d[\d\s  ]*(?:,\d+)?/g;
+/* nombres à la française (933 325 ; 0,911) ou à l'anglaise (933,325 ; 0.911) selon la langue de la page */
+var DEC = EN ? "." : ",", GRP = EN ? "," : " ";
+var NUM = EN ? /\d(?:\d|,(?=\d{3}))*(?:\.\d+)?/g : /\d[\d\s\u00a0\u202f]*(?:,\d+)?/g;
+var GRP_RE = EN ? /,/g : /[\s\u00a0\u202f]/g;
 function count(el) {
   var orig = el.textContent; if (!/^[-+]?\d/.test(orig.trim())) return;
   var vals = (orig.match(NUM) || []).map(function (m) {
-    var t = m.trim(); return { v: parseFloat(t.replace(/[\s  ]/g, "").replace(",", ".")), dec: (t.split(",")[1] || "").length, sp: /[\s  ]\d/.test(t) };
+    var t = m.trim(); return { v: parseFloat(t.replace(GRP_RE, "").replace(DEC, ".")), dec: (t.split(DEC)[1] || "").length, sp: EN ? /,\d/.test(t) : /[\s\u00a0\u202f]\d/.test(t) };
   });
   var t0 = null, D = 1100;
-  function fmt(x, o) { var s = x.toFixed(o.dec).replace(".", ","); if (o.sp) { var p = s.split(","); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, " "); s = p.join(","); } return s; }
+  function fmt(x, o) { var s = x.toFixed(o.dec).replace(".", DEC); if (o.sp) { var p = s.split(DEC); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, GRP === " " ? "\u202f" : GRP); s = p.join(DEC); } return s; }
   function st(t) {
     if (!t0) t0 = t; var k = Math.min((t - t0) / D, 1), e = 1 - Math.pow(1 - k, 3), i = 0;
     el.textContent = orig.replace(NUM, function (m) { var o = vals[i++]; var sp = m.match(/[\s  ]+$/); return fmt(o.v * e, o) + (sp ? sp[0] : ""); });

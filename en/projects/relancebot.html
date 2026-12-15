@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RelanceBot, case study | Armand Ayebie</title>
+<meta name="description" content="RelanceBot: RPA automation (UiPath StudioWeb, Orchestrator) of unpaid-invoice reminders in three levels.">
+<meta name="author" content="Armand Ayebie">
+<link rel="canonical" href="https://payebie.github.io/en/projects/relancebot.html">
+<link rel="alternate" hreflang="fr" href="https://payebie.github.io/projets/relancebot.html">
+<link rel="alternate" hreflang="en" href="https://payebie.github.io/en/projects/relancebot.html">
+<link rel="alternate" hreflang="x-default" href="https://payebie.github.io/projets/relancebot.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:site_name" content="Armand Ayebie, Data &amp; AI Engineer">
+<meta property="og:title" content="RelanceBot, case study | Armand Ayebie">
+<meta property="og:description" content="RelanceBot: RPA automation (UiPath StudioWeb, Orchestrator) of unpaid-invoice reminders in three levels.">
+<meta property="og:url" content="https://payebie.github.io/en/projects/relancebot.html">
+<meta property="og:image" content="https://payebie.github.io/img/og-armand-ayebie-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3F2EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","name":"RelanceBot","description":"RelanceBot: RPA automation (UiPath StudioWeb, Orchestrator) of unpaid-invoice reminders in three levels.","url":"https://payebie.github.io/en/projects/relancebot.html","inLanguage":"en","author":{"@type":"Person","name":"Armand Ayebie","url":"https://payebie.github.io/"},"keywords":"UiPath StudioWeb, UiPath Orchestrator, Dynamic e-mails"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://payebie.github.io/en/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://payebie.github.io/en/index.html#projets"},{"@type":"ListItem","position":3,"name":"RelanceBot","item":"https://payebie.github.io/en/projects/relancebot.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Skip to content</a>
+<header class="nav"><a class="brand" href="../index.html">Armand A.</a>
+<nav class="links" id="menu" aria-label="Sections"><a href="../index.html#a-propos">About</a><a href="../index.html#impact">Impact</a><a href="../index.html#projets">Projects</a><a href="../index.html#ia">AI</a><a href="../index.html#parcours">Experience</a><a href="../index.html#competences">Skills</a><a class="mcv" href="../../cv/CV-Armand-Ayebie.pdf" download>Download CV (French)</a></nav>
+<div class="nright"><a class="ico" href="https://www.linkedin.com/in/armand-ayebie/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a class="ico" href="https://github.com/payebie" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.01-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22l-.01 3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg></a><a class="ico" href="../../cv/CV-Armand-Ayebie.pdf" download aria-label="Download CV (PDF, in French)"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg></a>
+<a class="ico lang" href="../../projets/relancebot.html" hreflang="fr" lang="fr" aria-label="Version française" title="Version française">FR</a><button id="theme" class="ico" type="button" aria-label="Dark theme" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+<button id="menu-btn" class="ico mbtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="pill dark" href="../index.html#contact">Contact</a></div></header>
+<main id="contenu" class="detail">
+<header class="phead dark-sec c-auto">
+<div class="wrap"><nav aria-label="Breadcrumb"><a class="back" href="../index.html#projets">All projects</a></nav>
+<p class="lab h-in" style="--d:0">// Academic project</p>
+<h1 class="h-in" style="--d:1">RelanceBot</h1>
+<p class="sub h-in" style="--d:2">A UiPath robot that chases a small company's unpaid invoices in three levels, from a polite reminder to a formal notice, with a human alert.</p>
+<div class="cats h-in" style="--d:2"><span class="cat c-auto">Automation &amp; APIs</span></div>
+<dl class="pmeta h-in" style="--d:3"><div><dt>Context</dt><dd>Final project of the RPA module, MBA</dd></div><div><dt>Team</dt><dd>4 people</dd></div><div><dt>Scope</dt><dd>Small company with 100 customers</dd></div><div><dt>Code</dt><dd>Not published</dd></div></dl>
+<div class="kgrid h-in" style="--d:3"><div class="itile s"><b class="num">10 min → 15 s</b><p>processing time per reminder</p><small class="ksrc">Source: Result reported by the project, no public report</small></div><div class="itile s"><b class="num">15% → 0%</b><p>late payments going undetected</p><small class="ksrc">Source: Result reported by the project, no public report</small></div></div>
+</div>
+</header>
+<div class="wrap narrow c-auto">
+<div class="tags ptags" aria-label="Technologies"><span class="tag ti"><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4.5V8M9.5 13h.01M14.5 13h.01M2.5 12.5v2.5M21.5 12.5v2.5"/></svg>UiPath StudioWeb</span><span class="tag ti"><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4.5V8M9.5 13h.01M14.5 13h.01M2.5 12.5v2.5M21.5 12.5v2.5"/></svg>UiPath Orchestrator</span><span class="tag ti"><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h18v11H3zM3.5 7l8.5 6.5L20.5 7"/></svg>Dynamic e-mails</span></div>
+<nav class="toc" aria-label="Case study contents"><a href="#contexte">Context</a><a href="#objectif">Objective</a><a href="#architecture">Architecture</a><a href="#demarche">Method</a><a href="#technologies">Technologies</a><a href="#resultats">Results</a><a href="#retenu">Limits</a><a href="#ressources">Demo</a></nav>
+<section id="contexte" aria-labelledby="h-contexte"><h2 class="rv" id="h-contexte">Context</h2><p>A small company tracked its unpaid invoices by hand, and some late payments went undetected.</p></section>
+<section id="objectif" aria-labelledby="h-objectif"><h2 class="rv" id="h-objectif">Objective</h2><p>Automate detection and reminders, <strong>keeping a human in the loop</strong> for the legal step.</p></section>
+<section id="architecture" aria-labelledby="h-architecture"><h2 class="rv" id="h-architecture">Architecture</h2><div class="flow rv">
+<div><b>Trigger</b><small>Every day at 8 am</small><small>Orchestrator</small></div>
+<div class="sv"><b>Detection</b><small>Overdue invoices</small><small>Age of the delay</small></div>
+<div class="au"><b>Level 1</b><small>Polite reminder</small><small>1 to 7 days</small></div>
+<div class="au"><b>Level 2</b><small>Formal reminder</small><small>8 to 30 days</small></div>
+<div class="gd"><b>Level 3</b><small>Formal notice</small><small>Over 30 days, human alert</small></div>
+</div></section>
+<section id="demarche" aria-labelledby="h-demarche"><h2 class="rv" id="h-demarche">Method</h2><ul>
+<li>Process split into 7 blocks in UiPath StudioWeb.</li>
+<li>Three reminder levels depending on how late the payment is, with dynamic e-mail templates.</li>
+<li>At the third level (formal notice), a human alert is raised.</li>
+<li>Daily trigger scheduled in Orchestrator.</li>
+</ul></section>
+<section id="technologies" aria-labelledby="h-technologies"><h2 class="rv" id="h-technologies">Technologies and the role of each</h2><dl class="tech"><dt><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4.5V8M9.5 13h.01M14.5 13h.01M2.5 12.5v2.5M21.5 12.5v2.5"/></svg><span>UiPath StudioWeb</span></dt><dd>Process design in 7 blocks</dd><dt><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4.5V8M9.5 13h.01M14.5 13h.01M2.5 12.5v2.5M21.5 12.5v2.5"/></svg><span>UiPath Orchestrator</span></dt><dd>Scheduling of the daily trigger</dd><dt><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h18v11H3zM3.5 7l8.5 6.5L20.5 7"/></svg><span>E-mail templates</span></dt><dd>Content adapted to the level and the customer</dd></dl></section>
+<section id="resultats" aria-labelledby="h-resultats"><h2 class="rv" id="h-resultats">Results</h2><ul class="res">
+<li>A reminder goes from 10 minutes to 15 seconds.</li>
+<li>Undetected late payments: from 15% to 0% within the project's scope.</li>
+</ul></section>
+
+<section id="retenu" aria-labelledby="h-retenu"><h2 class="rv" id="h-retenu">Limits and next steps</h2><ul>
+<li>Results reported within the academic project, with no follow-up in production.</li>
+<li>Adding a tracking dashboard (outstanding amounts, payment times) would turn the robot into a management tool.</li>
+</ul></section>
+<section id="ressources" aria-labelledby="h-ressources"><h2 class="rv" id="h-ressources">Demo and code</h2><div class="callout"><p>No public report for this project. I am happy to present it in person.</p></div><p class="muted">All my repositories: <a href="https://github.com/payebie" target="_blank" rel="noopener">github.com/payebie</a></p></section>
+<nav class="pn" aria-label="Other case studies"><a href="classification-tumeurs-r.html"><span>Previous case study</span>Tumour classification in R</a><a href="api-transactions.html"><span>Next case study</span>Banking transactions REST API</a></nav>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap fin">
+<div><b>Armand Ayebie</b><span>Data &amp; AI Engineer, Paris</span></div>
+<nav aria-label="Links"><a href="https://www.linkedin.com/in/armand-ayebie/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/payebie" target="_blank" rel="noopener">GitHub</a><a href="mailto:payebie1@gmail.com">E-mail</a><a href="../../cv/CV-Armand-Ayebie.pdf" download>CV (PDF, French)</a><a href="https://github.com/payebie/payebie.github.io" target="_blank" rel="noopener">Site source code</a></nav><a class="top" href="#">Back to top <span class="upc"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5 M6 11l6-6 6 6"/></svg></span></a></div></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

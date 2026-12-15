@@ -482,3 +482,8 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
   .tech{grid-template-columns:1fr}.tech dd{margin-bottom:.5rem}
   .edu th small{max-width:none}
 }
+/* lien de langue (FR / EN) dans l'en-tête */
+.nright .lang{width:auto;min-width:34px;padding:0 .6rem;border-radius:999px;font-size:.78rem;font-weight:600;letter-spacing:.04em;text-decoration:none;border:1px solid var(--line)}
+.nright .lang:hover{border-color:var(--ink)}
+/* pied de page : les liens passent à la ligne sur les petits écrans (libellés anglais plus longs) */
+.fin nav{flex-wrap:wrap;row-gap:.5rem}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DQ Compass, case study | Armand Ayebie</title>
+<meta name="description" content="DQ Compass: data-quality control layer for EUC tools, six dimensions, scorecard and time-stamped audit evidence (Python, pandas, Streamlit).">
+<meta name="author" content="Armand Ayebie">
+<link rel="canonical" href="https://payebie.github.io/en/projects/dq-compass.html">
+<link rel="alternate" hreflang="fr" href="https://payebie.github.io/projets/dq-compass.html">
+<link rel="alternate" hreflang="en" href="https://payebie.github.io/en/projects/dq-compass.html">
+<link rel="alternate" hreflang="x-default" href="https://payebie.github.io/projets/dq-compass.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:site_name" content="Armand Ayebie, Data &amp; AI Engineer">
+<meta property="og:title" content="DQ Compass, case study | Armand Ayebie">
+<meta property="og:description" content="DQ Compass: data-quality control layer for EUC tools, six dimensions, scorecard and time-stamped audit evidence (Python, pandas, Streamlit).">
+<meta property="og:url" content="https://payebie.github.io/en/projects/dq-compass.html">
+<meta property="og:image" content="https://payebie.github.io/img/og-armand-ayebie-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3F2EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","name":"DQ Compass","description":"DQ Compass: data-quality control layer for EUC tools, six dimensions, scorecard and time-stamped audit evidence (Python, pandas, Streamlit).","url":"https://payebie.github.io/en/projects/dq-compass.html","inLanguage":"en","author":{"@type":"Person","name":"Armand Ayebie","url":"https://payebie.github.io/"},"keywords":"Python, pandas, Streamlit, Git / GitHub, SHA-256, Claude API"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://payebie.github.io/en/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://payebie.github.io/en/index.html#projets"},{"@type":"ListItem","position":3,"name":"DQ Compass","item":"https://payebie.github.io/en/projects/dq-compass.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Skip to content</a>
+<header class="nav"><a class="brand" href="../index.html">Armand A.</a>
+<nav class="links" id="menu" aria-label="Sections"><a href="../index.html#a-propos">About</a><a href="../index.html#impact">Impact</a><a href="../index.html#projets">Projects</a><a href="../index.html#ia">AI</a><a href="../index.html#parcours">Experience</a><a href="../index.html#competences">Skills</a><a class="mcv" href="../../cv/CV-Armand-Ayebie.pdf" download>Download CV (French)</a></nav>
+<div class="nright"><a class="ico" href="https://www.linkedin.com/in/armand-ayebie/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a class="ico" href="https://github.com/payebie" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.01-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22l-.01 3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg></a><a class="ico" href="../../cv/CV-Armand-Ayebie.pdf" download aria-label="Download CV (PDF, in French)"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg></a>
+<a class="ico lang" href="../../projets/dq-compass.html" hreflang="fr" lang="fr" aria-label="Version française" title="Version française">FR</a><button id="theme" class="ico" type="button" aria-label="Dark theme" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+<button id="menu-btn" class="ico mbtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="pill dark" href="../index.html#contact">Contact</a></div></header>
+<main id="contenu" class="detail">
+<header class="phead dark-sec c-dq">
+<div class="wrap"><nav aria-label="Breadcrumb"><a class="back" href="../index.html#projets">All projects</a></nav>
+<p class="lab h-in" style="--d:0">// Datathon (one day)</p>
+<h1 class="h-in" style="--d:1">DQ Compass</h1>
+<p class="sub h-in" style="--d:2">A reusable data-quality control layer for EUC tools (Excel, CSV, Alteryx): control catalogue, engine covering six dimensions, scorecard and audit evidence pack.</p>
+<div class="cats h-in" style="--d:2"><span class="cat c-dq">Data quality</span><span class="cat c-de">Data Engineering</span><span class="cat c-ia">Generative AI</span></div>
+<dl class="pmeta h-in" style="--d:3"><div><dt>Context</dt><dd>Datathon, banking use case</dd></div><div><dt>Format</dt><dd>Team project, one day</dd></div><div><dt>Status</dt><dd>Prototype demonstrated</dd></div><div><dt>Code</dt><dd>Team repository, not published</dd></div></dl>
+<div class="kgrid h-in" style="--d:3"><div class="itile s"><b class="num">933,325</b><p>observations checked by 11 controls</p><small class="ksrc">Source: Final presentation slide, <a href="../../img/dq-resultats.webp">see the image</a></small></div><div class="itile s"><b class="num">77.8%</b><p>compliance on the public demo dataset</p><small class="ksrc">Source: Final presentation slide, <a href="../../img/dq-resultats.webp">see the image</a></small></div><div class="itile s"><b class="num">5.3 s</b><p>for 7 controls on 5 million rows</p><small class="ksrc">Source: Team load test, result not published</small></div></div>
+</div>
+</header>
+<div class="wrap narrow c-dq">
+<div class="tags ptags" aria-label="Technologies"><span class="tag ti"><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg>Python</span><span class="tag ti"><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg>pandas</span><span class="tag ti"><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9h17M7 6.8h.01M9.5 6.8h.01"/></svg>Streamlit</span><span class="tag ti"><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="5.5" r="2"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="17.5" cy="8" r="2"/><path d="M6.5 7.5v9M17.5 10c0 4-5 3-9.4 6.9"/></svg>Git / GitHub</span><span class="tag ti"><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>SHA-256</span><span class="tag ti"><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9zM18.5 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg>Claude API</span></div>
+<nav class="toc" aria-label="Case study contents"><a href="#contexte">Context</a><a href="#objectif">Objective</a><a href="#architecture">Architecture</a><a href="#demarche">Method</a><a href="#technologies">Technologies</a><a href="#resultats">Results</a><a href="#images">Images</a><a href="#retenu">Limits</a><a href="#ressources">Demo</a></nav>
+<section id="contexte" aria-labelledby="h-contexte"><h2 class="rv" id="h-contexte">Context</h2><p>In a bank, many critical flows go through EUC tools (Excel, CSV, Alteryx, low-code) with no standardised quality control.</p>
+<p>Each process reinvents its own checks, transformations are hard to trace back to the input data, and the effectiveness of the controls cannot be demonstrated to auditors.</p></section>
+<section id="objectif" aria-labelledby="h-objectif"><h2 class="rv" id="h-objectif">Objective</h2><p>Offer a <strong>plug-and-play, open-source and auditable</strong> control layer: define a control once, apply it to any column, and produce reproducible evidence that it ran.</p></section>
+<section id="architecture" aria-labelledby="h-architecture"><h2 class="rv" id="h-architecture">Architecture</h2><div class="flow rv">
+<div><b>Catalogue</b><small>ID, logic, threshold</small><small>Severity, owner, frequency</small></div>
+<div class="sv"><b>DQ engine</b><small>One metric per dimension</small><small>Status and detailed anomalies</small></div>
+<div class="gd"><b>Reporting</b><small>Scorecard, traffic lights</small><small>Drill-down to the row</small></div>
+<div class="br"><b>Audit</b><small>Run ID, SHA-256 fingerprint</small><small>Configuration, logs</small><small>Anomaly dataset</small></div>
+</div>
+<div class="logic"><p>End-to-end demonstration on the public BIS foreign-exchange dataset: define, run, report, audit.</p></div></section>
+<section id="demarche" aria-labelledby="h-demarche"><h2 class="rv" id="h-demarche">Method</h2><ul>
+<li>Separate what is checked from how it runs: a generic control is defined once, then applied to a column with its parameters. The core logic is never rewritten for a new case.</li>
+<li>Six dimensions covered: completeness, validity, uniqueness, consistency, timeliness, reconciliation. The catalogue also includes Benford's law, interquartile-range outliers, regex formats and date ranges.</li>
+<li>Engine written directly in Python / pandas: Great Expectations was set aside to keep precise control over what is counted and excluded.</li>
+<li>Multi-source reading: CSV, Excel, Parquet, tables extracted from PDFs, APIs.</li>
+<li>One-day organisation: front / back interface contract frozen at 10 am, “one person, one file”, one Git branch per task, two full acceptance runs (test dataset, then real dataset).</li>
+<li>AI-assisted development, and control suggestions generated through the Claude API.</li>
+</ul></section>
+<section id="technologies" aria-labelledby="h-technologies"><h2 class="rv" id="h-technologies">Technologies and the role of each</h2><dl class="tech"><dt><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span>Python, pandas</span></dt><dd>Control engine and per-dimension metrics</dd><dt><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9h17M7 6.8h.01M9.5 6.8h.01"/></svg><span>Streamlit</span></dt><dd>Interface: catalogue, execution, scorecard</dd><dt><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg><span>SHA-256</span></dt><dd>Fingerprint of the dataset and of the evidence pack</dd><dt><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9zM18.5 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg><span>Claude API</span></dt><dd>Control suggestions</dd><dt><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="5.5" r="2"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="17.5" cy="8" r="2"/><path d="M6.5 7.5v9M17.5 10c0 4-5 3-9.4 6.9"/></svg><span>Git / GitHub</span></dt><dd>One branch per task, integration at the end of the day</dd></dl></section>
+<section id="resultats" aria-labelledby="h-resultats"><h2 class="rv" id="h-resultats">Results</h2><ul class="res">
+<li>11 controls applied to 933,325 observations, with a 77.8% compliance rate.</li>
+<li>Load test: 5 million rows and 7 controls in 5.3 seconds.</li>
+<li>Downloadable evidence pack, time-stamped and signed with a SHA-256 fingerprint.</li>
+</ul></section>
+<section id="images" aria-labelledby="h-images"><h2 class="rv" id="h-images">Images</h2><div class="gallery"><figure class="shot rv wide"><a class="zoom" href="../../img/dq-architecture.webp" data-cap="Functional architecture: definition, execution, reporting, audit"><img src="../../img/dq-architecture.webp" alt="Functional architecture: definition, execution, reporting, audit" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>Functional architecture: definition, execution, reporting, audit</figcaption></figure><figure class="shot rv"><a class="zoom" href="../../img/dq-dimensions.webp" data-cap="The six control dimensions covered by the catalogue"><img src="../../img/dq-dimensions.webp" alt="The six control dimensions covered by the catalogue" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>The six control dimensions covered by the catalogue</figcaption></figure><figure class="shot rv"><a class="zoom" href="../../img/dq-resultats.webp" data-cap="Results on the demonstration data"><img src="../../img/dq-resultats.webp" alt="Results on the demonstration data" width="1600" height="660" loading="lazy" decoding="async"></a><figcaption>Results on the demonstration data</figcaption></figure></div><p class="muted">Select an image to enlarge it.</p></section>
+<section id="retenu" aria-labelledby="h-retenu"><h2 class="rv" id="h-retenu">Limits and next steps</h2><ul>
+<li>A ceiling of around 8 to 10 million rows on a standard laptop: memory is the limit, not compute. An engine in Polars or SQL (DuckDB, a warehouse) would remove it.</li>
+<li>No authentication and no separation of roles between the author and the approver of a control.</li>
+<li>Evidence stored as local JSON rather than in immutable storage.</li>
+<li>Possible improvement: measure the relevance of the controls suggested by the Claude API against a reference set.</li>
+</ul></section>
+<section id="ressources" aria-labelledby="h-ressources"><h2 class="rv" id="h-ressources">Demo and code</h2><div class="callout"><p>The code lives in the team's shared repository; it will be published on my GitHub with my teammates' agreement. The final presentation slides are reproduced above.</p></div><p class="muted">All my repositories: <a href="https://github.com/payebie" target="_blank" rel="noopener">github.com/payebie</a></p></section>
+<nav class="pn" aria-label="Other case studies"><a href="text-to-sql.html"><span>Previous case study</span>Text-to-SQL assistant on e-commerce data</a><a href="data-qualifier.html"><span>Next case study</span>Data Qualifier</a></nav>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap fin">
+<div><b>Armand Ayebie</b><span>Data &amp; AI Engineer, Paris</span></div>
+<nav aria-label="Links"><a href="https://www.linkedin.com/in/armand-ayebie/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/payebie" target="_blank" rel="noopener">GitHub</a><a href="mailto:payebie1@gmail.com">E-mail</a><a href="../../cv/CV-Armand-Ayebie.pdf" download>CV (PDF, French)</a><a href="https://github.com/payebie/payebie.github.io" target="_blank" rel="noopener">Site source code</a></nav><a class="top" href="#">Back to top <span class="upc"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5 M6 11l6-6 6 6"/></svg></span></a></div></footer>
+<dialog id="lb" aria-label="Enlarged image"><button class="lbx" type="button" aria-label="Close">×</button><img alt="" src="data:,">
+<p></p>
+<div class="lbn"><button class="lbp" type="button" aria-label="Previous image">‹</button><button class="lbnx" type="button" aria-label="Next image">›</button></div></dialog>
+<script src="../../app.js" defer></script>
+</body>
+</html>

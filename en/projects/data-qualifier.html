@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Qualifier, case study | Armand Ayebie</title>
+<meta name="description" content="Data Qualifier: generative AI application on Amazon PartyRock (Bedrock) that audits a dataset through ten chained widgets.">
+<meta name="author" content="Armand Ayebie">
+<link rel="canonical" href="https://payebie.github.io/en/projects/data-qualifier.html">
+<link rel="alternate" hreflang="fr" href="https://payebie.github.io/projets/data-qualifier.html">
+<link rel="alternate" hreflang="en" href="https://payebie.github.io/en/projects/data-qualifier.html">
+<link rel="alternate" hreflang="x-default" href="https://payebie.github.io/projets/data-qualifier.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:site_name" content="Armand Ayebie, Data &amp; AI Engineer">
+<meta property="og:title" content="Data Qualifier, case study | Armand Ayebie">
+<meta property="og:description" content="Data Qualifier: generative AI application on Amazon PartyRock (Bedrock) that audits a dataset through ten chained widgets.">
+<meta property="og:url" content="https://payebie.github.io/en/projects/data-qualifier.html">
+<meta property="og:image" content="https://payebie.github.io/img/og-armand-ayebie-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3F2EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","name":"Data Qualifier","description":"Data Qualifier: generative AI application on Amazon PartyRock (Bedrock) that audits a dataset through ten chained widgets.","url":"https://payebie.github.io/en/projects/data-qualifier.html","inLanguage":"en","author":{"@type":"Person","name":"Armand Ayebie","url":"https://payebie.github.io/"},"keywords":"Amazon PartyRock (Bedrock), Prompt engineering, Prompt chaining, SQL"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://payebie.github.io/en/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://payebie.github.io/en/index.html#projets"},{"@type":"ListItem","position":3,"name":"Data Qualifier","item":"https://payebie.github.io/en/projects/data-qualifier.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Skip to content</a>
+<header class="nav"><a class="brand" href="../index.html">Armand A.</a>
+<nav class="links" id="menu" aria-label="Sections"><a href="../index.html#a-propos">About</a><a href="../index.html#impact">Impact</a><a href="../index.html#projets">Projects</a><a href="../index.html#ia">AI</a><a href="../index.html#parcours">Experience</a><a href="../index.html#competences">Skills</a><a class="mcv" href="../../cv/CV-Armand-Ayebie.pdf" download>Download CV (French)</a></nav>
+<div class="nright"><a class="ico" href="https://www.linkedin.com/in/armand-ayebie/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a class="ico" href="https://github.com/payebie" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.01-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22l-.01 3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg></a><a class="ico" href="../../cv/CV-Armand-Ayebie.pdf" download aria-label="Download CV (PDF, in French)"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg></a>
+<a class="ico lang" href="../../projets/data-qualifier.html" hreflang="fr" lang="fr" aria-label="Version française" title="Version française">FR</a><button id="theme" class="ico" type="button" aria-label="Dark theme" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+<button id="menu-btn" class="ico mbtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="pill dark" href="../index.html#contact">Contact</a></div></header>
+<main id="contenu" class="detail">
+<header class="phead dark-sec c-ia">
+<div class="wrap"><nav aria-label="Breadcrumb"><a class="back" href="../index.html#projets">All projects</a></nav>
+<p class="lab h-in" style="--d:0">// Certification project</p>
+<h1 class="h-in" style="--d:1">Data Qualifier</h1>
+<p class="sub h-in" style="--d:2">A generative AI application that audits a dataset: structural profile, quality audit, statistical profile, SQL cleaning script, score out of 100, and an assistant restricted to the report.</p>
+<div class="cats h-in" style="--d:2"><span class="cat c-ia">Generative AI</span><span class="cat c-dq">Data quality</span></div>
+<dl class="pmeta h-in" style="--d:3"><div><dt>Context</dt><dd>Certification project, MBA Big Data &amp; AI</dd></div><div><dt>Role</dt><dd>Design and build</dd></div><div><dt>Platform</dt><dd>Amazon PartyRock (Bedrock)</dd></div><div><dt>Status</dt><dd>Public application</dd></div></dl>
+<div class="kgrid h-in" style="--d:3"><div class="itile s"><b class="num">10</b><p>chained widgets, 8 of which rely on an LLM</p><small class="ksrc">Source: Project report, section 3, <a href="../../rapports/data-qualifier-rapport.pdf">PDF</a> (in French)</small></div><div class="itile s"><b class="num">2</b><p>input modes: pasted CSV or a dataset described in plain language</p><small class="ksrc">Source: Project report, <a href="../../rapports/data-qualifier-rapport.pdf">PDF</a> (in French)</small></div><div class="itile s"><b class="num">/100</b><p>overall quality score, with its justification</p><small class="ksrc">Source: Project report, <a href="../../rapports/data-qualifier-rapport.pdf">PDF</a> (in French)</small></div></div>
+</div>
+</header>
+<div class="wrap narrow c-ia">
+<div class="tags ptags" aria-label="Technologies"><span class="tag ti"><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9zM18.5 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg>Amazon PartyRock (Bedrock)</span><span class="tag ti"><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9zM18.5 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg>Prompt engineering</span><span class="tag ti"><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9zM18.5 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg>Prompt chaining</span><span class="tag ti"><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>SQL</span></div>
+<nav class="toc" aria-label="Case study contents"><a href="#contexte">Context</a><a href="#objectif">Objective</a><a href="#architecture">Architecture</a><a href="#demarche">Method</a><a href="#technologies">Technologies</a><a href="#resultats">Results</a><a href="#images">Images</a><a href="#retenu">Limits</a><a href="#ressources">Demo</a></nav>
+<section id="contexte" aria-labelledby="h-contexte"><h2 class="rv" id="h-contexte">Context</h2><p>Datasets often arrive undocumented, with unreported anomalies. Before any analysis, a long manual exploration is needed.</p>
+<p>Target audience: students, data analysts and business teams with partial SQL and Python skills and no dedicated data-quality tooling.</p></section>
+<section id="objectif" aria-labelledby="h-objectif"><h2 class="rv" id="h-objectif">Objective</h2><p>Get, from a single input, a diagnosis a non-technical reader can follow, <strong>without letting the model make things up</strong>: each widget only receives the outputs it needs, and the final assistant never sees the raw data.</p></section>
+<section id="architecture" aria-labelledby="h-architecture"><h2 class="rv" id="h-architecture">Architecture</h2><p>Ten widgets linked by explicit dependencies. The full graph is in the <a href="../index.html#ia">Applied AI</a> section of the home page.</p>
+<div class="flow rv">
+<div><b>Inputs</b><small>Pasted CSV</small><small>or a description to generate</small></div>
+<div class="sv"><b>Structural profile</b><small>Pivot widget</small><small>Types, nulls, cardinality</small></div>
+<div class="ai"><b>Analyses</b><small>Quality audit and statistics in parallel</small><small>Patterns, after the statistics</small></div>
+<div class="gd"><b>Deliverables</b><small>Report and score /100</small><small>SQL cleaning script</small></div>
+<div class="ai"><b>Assistant</b><small>Reads the report and the profile, nothing else</small></div>
+</div>
+<div class="logic"><p>The quality audit and the statistical profile start as soon as the structural profile exists. The SQL script depends only on the audit and the profile: it is generated at the same time as the report. The assistant only queries the report and the profile, never the raw source, to limit hallucinations.</p></div></section>
+<section id="demarche" aria-labelledby="h-demarche"><h2 class="rv" id="h-demarche">Method</h2><ul>
+<li>Two input modes: paste an existing CSV, or describe in plain language a fictional dataset that the model generates, with realistic anomalies if requested.</li>
+<li>A pivot widget produces the structural profile (dimensions, inferred type, share of null values, cardinality) and feeds the quality audit and the statistical profile in parallel.</li>
+<li>Quality audit: missing values, duplicates and candidate keys, format or case inconsistencies, interquartile-range outliers, and a justified partial score.</li>
+<li>A structured prompt (role, context, tasks) describes the widgets, their dependencies, their system prompts and the global constraints; it is used to generate the application in PartyRock.</li>
+<li>Tested on a real extract of public BIS data (≈ 150 rows × 73 columns).</li>
+</ul></section>
+<section id="technologies" aria-labelledby="h-technologies"><h2 class="rv" id="h-technologies">Technologies and the role of each</h2><dl class="tech"><dt><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9zM18.5 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg><span>Amazon PartyRock</span></dt><dd>Application prototyping and widget chaining</dd><dt><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9zM18.5 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg><span>Amazon Bedrock</span></dt><dd>Language models used by each widget</dd><dt><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9zM18.5 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg><span>Prompt engineering</span></dt><dd>System prompt per widget: role, constraints, output format</dd><dt><svg class="ti-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg><span>SQL</span></dt><dd>Cleaning script generated from the audit</dd></dl></section>
+<section id="resultats" aria-labelledby="h-resultats"><h2 class="rv" id="h-resultats">Results</h2><ul class="res">
+<li>A complete diagnosis from a single input, readable by a non-technical user.</li>
+<li>The application itself warns when its statistics are estimates that should be checked by calculation.</li>
+<li>Public application, usable without installation.</li>
+</ul></section>
+<section id="images" aria-labelledby="h-images"><h2 class="rv" id="h-images">Images</h2><div class="gallery"><figure class="shot rv wide"><a class="zoom" href="../../img/data-qualifier-audit.webp" data-cap="Quality audit and statistical profile, with a methodological warning"><img src="../../img/data-qualifier-audit.webp" alt="Quality audit and statistical profile, with a methodological warning" width="1611" height="912" loading="lazy" decoding="async"></a><figcaption>Quality audit and statistical profile, with a methodological warning</figcaption></figure><figure class="shot rv"><a class="zoom" href="../../img/data-qualifier-fiche.webp" data-cap="Structural profile generated for the imported dataset"><img src="../../img/data-qualifier-fiche.webp" alt="Structural profile generated for the imported dataset" width="1613" height="910" loading="lazy" decoding="async"></a><figcaption>Structural profile generated for the imported dataset</figcaption></figure></div><p class="muted">Select an image to enlarge it.</p></section>
+<section id="retenu" aria-labelledby="h-retenu"><h2 class="rv" id="h-retenu">Limits and next steps</h2><ul>
+<li>An LLM does not replace an exact calculation: on a real dataset, the statistics it produces are approximations. The next version should compute in Python (pandas) and leave only the interpretation to the model.</li>
+<li>PartyRock offers no code versioning, no automated tests and no systematic evaluation of the answers: the platform suits a prototype, not production.</li>
+<li>Next step: an evaluation set (datasets with known anomalies) to measure what the application detects and what it misses.</li>
+</ul></section>
+<section id="ressources" aria-labelledby="h-ressources"><h2 class="rv" id="h-ressources">Demo and code</h2><div class="res-links"><a class="pill dark" href="https://partyrock.aws/u/payebie/wtYPOdY19/Data-Quality-Analysis-Suite" target="_blank" rel="noopener">Open the application</a><a class="pill line" href="../../rapports/data-qualifier-rapport.pdf" target="_blank" rel="noopener">Project report (PDF, 9 pages, in French)</a></div><p class="muted">All my repositories: <a href="https://github.com/payebie" target="_blank" rel="noopener">github.com/payebie</a></p></section>
+<nav class="pn" aria-label="Other case studies"><a href="dq-compass.html"><span>Previous case study</span>DQ Compass</a><a href="pipeline-ml-cloud.html"><span>Next case study</span>ML pipeline in Snowflake</a></nav>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap fin">
+<div><b>Armand Ayebie</b><span>Data &amp; AI Engineer, Paris</span></div>
+<nav aria-label="Links"><a href="https://www.linkedin.com/in/armand-ayebie/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/payebie" target="_blank" rel="noopener">GitHub</a><a href="mailto:payebie1@gmail.com">E-mail</a><a href="../../cv/CV-Armand-Ayebie.pdf" download>CV (PDF, French)</a><a href="https://github.com/payebie/payebie.github.io" target="_blank" rel="noopener">Site source code</a></nav><a class="top" href="#">Back to top <span class="upc"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5 M6 11l6-6 6 6"/></svg></span></a></div></footer>
+<dialog id="lb" aria-label="Enlarged image"><button class="lbx" type="button" aria-label="Close">×</button><img alt="" src="data:,">
+<p></p>
+<div class="lbn"><button class="lbp" type="button" aria-label="Previous image">‹</button><button class="lbnx" type="button" aria-label="Next image">›</button></div></dialog>
+<script src="../../app.js" defer></script>
+</body>
+</html>
