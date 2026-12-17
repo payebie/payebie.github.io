@@ -487,3 +487,6 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .nright .lang:hover{border-color:var(--ink)}
 /* pied de page : les liens passent à la ligne sur les petits écrans (libellés anglais plus longs) */
 .fin nav{flex-wrap:wrap;row-gap:.5rem}
+/* tableaux de texte (plusieurs colonnes de phrases) : retour à la ligne dans toutes les cellules */
+.data.prose th,.data.prose td{white-space:normal;vertical-align:top}
+.data.prose td:first-child{min-width:0;width:32%}
